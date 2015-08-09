@@ -116,3 +116,20 @@ tomcat-7.0.56源码修改点
 这个是java8才有的新特性，虽然target是1.6，但是增加了编译参数，编译出来的class字节码增加了元数据,导致tomcat bug暴露出来，tomcat 7.0.56修复了对MethodParameters的支持，但tomcat7最新版本中彻底去掉了swallowMethodParameters的处理。
 
 `javassist`相关问题[JASSIST-245](https://issues.jboss.org/browse/JASSIST-245)
+[PR#54](https://github.com/jboss-javassist/javassist/pull/54)
+
+其他参考
+------
+## spring 4
+构建配置
+```json
+compileJava {
+sourceCompatibility = 1.6
+targetCompatibility = 1.6
+}
+compileTestJava {
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+options.compilerArgs += "-parameters"
+}
+```
