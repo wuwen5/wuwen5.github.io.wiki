@@ -104,7 +104,7 @@ fix	When scanning class files (e.g. for annotations) and reading the number of p
 tomcat-7.0.56源码修改点
   https://github.com/apache/tomcat70/commit/5107d323475eb8f34c372f1e3d07151788506df0
 
-由javassist引发问题
+由javassist-3.19.0引发问题
 -----------
 `javassist-3.19.0-GA`版本中 https://github.com/jboss-javassist/javassist/commit/c499faf6a8579cdfd266a22c2d5ef491d3bea6cb 
 增加了编译器参数`-parameters`
@@ -115,21 +115,20 @@ tomcat-7.0.56源码修改点
 
 这个是java8才有的新特性，虽然target是1.6，但是增加了编译参数，编译出来的class字节码增加了元数据,导致tomcat bug暴露出来，tomcat 7.0.56修复了对MethodParameters的支持，但tomcat7最新版本中彻底去掉了swallowMethodParameters的处理。
 
-`javassist`相关问题[JASSIST-245](https://issues.jboss.org/browse/JASSIST-245)
+`javassist`相关问题[JASSIST-245](https://issues.jboss.org/browse/JASSIST-245)、
 [PR#54](https://github.com/jboss-javassist/javassist/pull/54)
 
 其他参考
 ------
-## spring 4
-构建配置
-```json
+spring 4 构建配置
+```gradle
 compileJava {
-sourceCompatibility = 1.6
-targetCompatibility = 1.6
+    sourceCompatibility = 1.6
+    targetCompatibility = 1.6
 }
 compileTestJava {
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
-options.compilerArgs += "-parameters"
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+    options.compilerArgs += "-parameters"
 }
 ```
