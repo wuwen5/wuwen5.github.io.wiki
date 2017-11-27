@@ -94,6 +94,8 @@ Exception in thread "main" java.io.EOFException
 ## 相关连接
 -  https://github.com/alibaba/multi-thread-context/issues/52
 -  http://stackoverflow.com/questions/25279729/tomcat-7-annotation-scanner-and-jdk-8-with-parameters-compiler-flag-exceptions
+- https://github.com/alibaba/transmittable-thread-local/pull/69
+- https://github.com/mybatis/mybatis-3/issues/706
 
 [changelog](http://tomcat.apache.org/tomcat-7.0-doc/changelog.html)
 ```
@@ -117,6 +119,8 @@ tomcat-7.0.56源码修改点
 
 `javassist`相关问题[JASSIST-245](https://issues.jboss.org/browse/JASSIST-245)、
 [PR#54](https://github.com/jboss-javassist/javassist/pull/54)
+
+`javassist-3.21.0-GA`已修复。 fixed in [PR#54](https://github.com/jboss-javassist/javassist/pull/54)
 
 其他参考
 ------
